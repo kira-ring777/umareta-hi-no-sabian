@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたの生まれた日のサビアンシンボル</title>
+<style>
+:root{ --gold:#B08D57; --gold-l:#E3D3BC; --cream:#FBF7F1; --text:#3A3632; --sub:#7C736A; --line:#EAE3D9; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.9;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 72px}
+h1{font-family:"Hiragino Mincho ProN",serif;font-size:23px;font-weight:600;letter-spacing:.04em;margin-bottom:8px}
+.lead{color:var(--sub);font-size:14.5px;margin-bottom:26px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:22px}
+label{display:block;font-size:13.5px;color:var(--sub);margin-bottom:6px;letter-spacing:.03em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.row>div{flex:1;min-width:92px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-size:16px;background:#fff;color:var(--text);font-family:inherit}
+button{width:100%;padding:14px;border:0;border-radius:6px;background:var(--gold);color:#fff;font-size:16px;font-family:inherit;letter-spacing:.08em;cursor:pointer;margin-top:4px}
+button:hover{background:#9C7B49}
+details.opt{margin-top:4px;border-top:1px dashed var(--gold-l);padding-top:14px}
+details.opt summary{cursor:pointer;font-size:14px;color:var(--gold);letter-spacing:.03em;list-style:none}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary::before{content:"＋ ";font-weight:700}
+details.opt[open] summary::before{content:"− "}
+.note{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.8}
+#out{display:none}
+h2{font-family:"Hiragino Mincho ProN",serif;font-size:17px;font-weight:600;color:var(--gold);border-bottom:1px solid var(--gold-l);padding-bottom:6px;margin:28px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sub);font-size:12.5px;letter-spacing:.05em}
+td.nm{white-space:nowrap;width:9.5em}
+td.sg{font-family:"Hiragino Mincho ProN",serif;font-weight:600}
+td.sg .mk{font-family:inherit;font-weight:400;color:var(--gold);font-size:12px;margin-left:4px}
+tr.sep td{border-top:2px solid var(--gold-l)}
+td.none{color:#AAA299;font-size:13.5px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);line-height:1.85}
+footer a{color:var(--gold)}
+.err{color:#B5453F;font-size:14px;margin-top:10px}
+.res{border-bottom:1px solid var(--line);padding:12px 4px}
+.res .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.res .nm{font-size:13.5px;color:var(--sub);width:7.5em;flex-shrink:0}
+.res .dg{font-family:"Hiragino Mincho ProN",serif;font-weight:600;font-size:16px}
+.res .raw{font-size:12px;color:#AAA299}
+.res .sy{font-family:"Hiragino Mincho ProN",serif;font-size:16.5px;margin:4px 0 0 7.5em;line-height:1.75}
+.res .sy .or{font-family:"Hiragino Sans",sans-serif;font-size:12.5px;color:var(--gold);display:block;margin:2px 0}
+.res .none{font-size:13.5px;color:#AAA299;margin:4px 0 0 7.5em}
+.res.sep{border-top:2px solid var(--gold-l)}
+.mk{color:var(--gold);font-size:12px;margin-left:3px}
+@media (max-width:480px){.res .sy,.res .none{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>あなたの生まれた日のサビアンシンボル</h1>
+<p class="lead">生年月日を入れると、生まれたときに10の天体がいた度数と、その度数のサビアンシンボル（詩文）がわかります。生まれた時間と場所がわかる方は、アセンダントとMCも出ます。</p>
+
+<div class="card">
+  <label>生まれた日</label>
+  <div class="row">
+    <div><input id="by" type="number" inputmode="numeric" placeholder="1970" min="1920" max="2045"></div>
+    <div><input id="bm" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>
+    <div><input id="bd" type="number" inputmode="numeric" placeholder="20" min="1" max="31"></div>
+  </div>
+
+  <details class="opt">
+    <summary>生まれた時間と場所がわかる方へ</summary>
+    <p class="note">入れると、<strong>月の度数</strong>がひとつに決まり、<strong>アセンダント・MC</strong>も出ます。わからなければ空のままで大丈夫です。</p>
+    <div class="row" style="margin-top:12px">
+      <div><label>時</label><input id="bh" type="number" inputmode="numeric" placeholder="5" min="0" max="23"></div>
+      <div><label>分</label><input id="bmin" type="number" inputmode="numeric" placeholder="30" min="0" max="59"></div>
+      <div style="flex:2;min-width:150px"><label>生まれた場所</label>
+        <select id="place"></select></div>
+    </div>
+    <p class="note" style="margin-top:0">生まれた場所は、<strong>県庁所在地</strong>で計算しています。</p>
+  </details>
+
+  <button id="go">サビアンシンボルを出す</button>
+  <div id="err" class="err"></div>
+  <p class="note">入れた生年月日は、どこにも送られません。このページの中だけで計算しています。</p>
+</div>
+
+<div id="out"></div>
+
+<footer>
+  <p>サビアンシンボルは、360の度数それぞれに詩のような一文が結びついたものです。ここではマーク・エドモンド・ジョーンズ版をもとにした詩文を載せています。</p>
+  <p style="margin-top:10px">天体の位置は <a href="https://www.astro.com/swisseph/" target="_blank" rel="noopener noreferrer">Swiss Ephemeris</a> で算出したデータを使っています（1920〜2045年）。1948〜1951年の夏時間は、自動で直して計算しています。</p>
+  <p style="margin-top:10px">10の天体の星座と、生まれた日の空の図は、こちらで出せます。<br><a href="https://kira-ring777.github.io/umareta-hi-no-sora/" target="_blank" rel="noopener noreferrer">▶ あなたの生まれた日の空</a></p>
+  <p style="margin-top:10px">作成：旅する星と香りのセラピスト ひろみ</p>
+</footer>
+
+</div>
+
+<script src="ephem.js"></script>
+<script src="ephem_natal.js"></script>
+<script src="sabian_titles.js"></script>
+<script>
+/* ── 2026-12-01 新設（Hiromi「別ツールとして」度数とサビアンシンボル）──
+   ★出すもの＝10天体＋ASC・MC（Hiromi決定）。中身は詩文のタイトルだけ（意味は書かない＝Hiromi決定）。
+   ★計算の部品・天体暦は「あなたの生まれた日の空」（../hoshi_haichi）と同じものを写してある。⚠️片方を直したら両方。
+   ★度数の数え方＝N度＝(N-1)°台（7°24'は「8度」）。
+   ★精度＝pyswissephとの差 10天体 最大0.011度・ASC/MC 最大0.008度（2026-12-01 3000件・2000件で検算）。
+     境目から0.02度以内は＊。
+   ★時間なし＝0:00と23:59で度数が変わるかを見る。3つまでなら全部の詩文を出す。それより多い（月）は幅だけ出して、時間を入れてもらう。
+   ★1948〜1951年の夏時間（tzdata Asia/Tokyo）＝期間内の時刻は1時間引いてから計算する。 */
+function cum(a){const o=new Float64Array(a.length);o[0]=a[0];for(let i=1;i<a.length;i++)o[i]=o[i-1]+a[i];return o;}
+const SER={SUN:cum(EPH_SUN),JUP:cum(EPH_JUP),SAT:cum(EPH_SAT),CHI:cum(EPH_CHI)};
+const NAT={};[['MOON',NAT_MOON],['MER',NAT_MER],['VEN',NAT_VEN],['MAR',NAT_MAR],['URA',NAT_URA],['NEP',NAT_NEP],['PLU',NAT_PLU]]
+  .forEach(([k,o])=>{const c=new Float64Array(o.d.length);let t=0;for(let i=0;i<o.d.length;i++){t+=o.d[i];c[i]=t/100;}NAT[k]={step:o.step,n:o.n,c:c};});
+function cubic(a,b,c,d,t){const t2=t*t,t3=t2*t;
+  return 0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);}
+function natAt(k,jd){const o=NAT[k],x=(jd-NAT_START_JD)/o.step,i=Math.floor(x);
+  if(i<1||i+2>=o.n)return (i<0||i+1>=o.n)?null:o.c[i]+(o.c[i+1]-o.c[i])*(x-i);
+  return cubic(o.c[i-1],o.c[i],o.c[i+1],o.c[i+2],x-i);}
+function lonAt(k,jd){const x=(jd-EPH_START_JD)/EPH_STEP,i=Math.floor(x),a=SER[k];
+  if(i<0||i+1>=EPH_N)return null;
+  return (i<1||i+2>=EPH_N)?a[i]+(a[i+1]-a[i])*(x-i):cubic(a[i-1],a[i],a[i+1],a[i+2],x-i);}
+function meanNode(jd){const T=(jd-2451545.0)/36525;
+  const O=125.0445479-1934.1362891*T+0.0020754*T*T+T*T*T/467441-T*T*T*T/60616000;
+  return ((O%360)+360)%360;}
+function jdOf(y,m,d,h,mi){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;
+  const jdn=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;
+  return jdn-0.5-9/24+((h||0)+(mi||0)/60)/24;}
+function ascmc(jd,lat,lon){
+  const T=(jd-2451545.0)/36525;
+  let gmst=280.46061837+360.98564736629*(jd-2451545.0)+0.000387933*T*T;
+  gmst=((gmst%360)+360)%360;
+  const lst=((gmst+lon)%360+360)%360, R=Math.PI/180;
+  const e=(23.439291-0.0130042*T)*R, ra=lst*R, la=lat*R;
+  const mc=Math.atan2(Math.tan(ra),Math.cos(e))/R;
+  let MC=((mc%360)+360)%360; if(Math.cos(ra)<0)MC=(MC+180)%360;
+  let ASC=Math.atan2(Math.cos(ra),-(Math.sin(ra)*Math.cos(e)+Math.tan(la)*Math.sin(e)))/R;
+  ASC=((ASC%360)+360)%360;
+  return{ASC:ASC,MC:MC};
+}
+const SIGNS=["牡羊座","牡牛座","双子座","蟹座","獅子座","乙女座","天秤座","蠍座","射手座","山羊座","水瓶座","魚座"];
+const PLACES=[["北海道",43.06,141.35],["青森",40.82,140.74],["岩手",39.70,141.15],["宮城",38.27,140.87],["秋田",39.72,140.10],["山形",38.24,140.36],["福島",37.75,140.47],["茨城",36.34,140.45],["栃木",36.57,139.88],["群馬",36.39,139.06],["埼玉",35.86,139.65],["千葉",35.61,140.12],["東京",35.69,139.69],["神奈川",35.45,139.64],["新潟",37.90,139.02],["富山",36.70,137.21],["石川",36.59,136.63],["福井",36.07,136.22],["山梨",35.66,138.57],["長野",36.65,138.18],["岐阜",35.39,136.72],["静岡",34.98,138.38],["愛知",35.18,136.91],["三重",34.73,136.51],["滋賀",35.00,135.87],["京都",35.02,135.76],["大阪",34.69,135.52],["兵庫",34.69,135.18],["奈良",34.69,135.83],["和歌山",34.23,135.17],["鳥取",35.50,134.24],["島根",35.47,133.05],["岡山",34.66,133.93],["広島",34.40,132.46],["山口",34.19,131.47],["徳島",34.07,134.56],["香川",34.34,134.04],["愛媛",33.84,132.77],["高知",33.56,133.53],["福岡",33.61,130.42],["佐賀",33.25,130.30],["長崎",32.74,129.87],["熊本",32.79,130.74],["大分",33.24,131.61],["宮崎",31.91,131.42],["鹿児島",31.56,130.56],["沖縄",26.21,127.68]];
+const sel=document.getElementById('place');
+PLACES.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];
+  if(p[0]==="東京")o.selected=true;sel.appendChild(o);});
+
+/* 夏時間（ローカルの時計で [開始日 0:00, 終了日 1:00) を夏時間とみなす） */
+const DST=[[1948,5,2,9,12],[1949,4,3,9,11],[1950,5,7,9,10],[1951,5,6,9,9]];
+function isDST(y,m,d,h,mi){const r=DST.find(x=>x[0]===y);if(!r)return false;
+  const t=m*1e6+d*1e4+h*100+mi;return t>=r[1]*1e6+r[2]*1e4 && t<r[3]*1e6+r[4]*1e4+100;}
+function jdLocal(y,m,d,h,mi){return jdOf(y,m,d,h,mi)-(isDST(y,m,d,h,mi)?1/24:0);}
+
+const N360=x=>((x%360)+360)%360;
+const BODIES=[['SUN','太陽',j=>lonAt('SUN',j)],['MOON','月',j=>natAt('MOON',j)],['MER','水星',j=>natAt('MER',j)],
+  ['VEN','金星',j=>natAt('VEN',j)],['MAR','火星',j=>natAt('MAR',j)],['JUP','木星',j=>lonAt('JUP',j)],
+  ['SAT','土星',j=>lonAt('SAT',j)],['URA','天王星',j=>natAt('URA',j)],['NEP','海王星',j=>natAt('NEP',j)],
+  ['PLU','冥王星',j=>natAt('PLU',j)]];
+const idx=L=>Math.floor(N360(L));                    // 0..359（SABIAN の番号）
+const dname=i=>SIGNS[Math.floor(i/30)]+(i%30+1)+'度';
+const raw=L=>{const x=N360(L)%30,dg=Math.floor(x),mn=Math.floor((x-dg)*60);return SIGNS[Math.floor(N360(L)/30)]+' '+dg+'°'+(mn<10?'0':'')+mn+"'";};
+const nearD=L=>{const r=N360(L)%1;return r<0.02||r>0.98;};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* a→b の間に通った度数（逆行も・360の折り返しも） */
+function between(a,b){const ia=idx(a),ib=idx(b);let dlt=((b-a+540)%360)-180;
+  const st=dlt>=0?1:-1,n=((st>0?ib-ia:ia-ib)+360)%360,out=[];for(let k=0;k<=n;k++)out.push((ia+st*k+360)%360);return out;}
+
+function row(name,body,sep){return '<div class="res'+(sep?' sep':'')+'"><div class="hd"><span class="nm">'+name+'</span>'+body+'</div>';}
+function run(){
+  const err=document.getElementById('err');err.textContent='';
+  const y=+document.getElementById('by').value,m=+document.getElementById('bm').value,d=+document.getElementById('bd').value;
+  if(!y||!m||!d||y<1920||y>2045||m<1||m>12||d<1||d>31){err.textContent='生まれた年・月・日を入れてください（1920〜2045年）。';return;}
+  const hv=document.getElementById('bh').value, mv=document.getElementById('bmin').value;
+  const hasTime = hv!=='' && !isNaN(+hv) && +hv>=0 && +hv<=23;
+  const hh=hasTime?+hv:12, mi=hasTime?(+mv||0):0;
+  const j0=jdLocal(y,m,d,hh,mi), jA=jdLocal(y,m,d,0,0), jB=jdLocal(y,m,d,23,59);
+  let h='<h2>生まれたときのサビアンシンボル</h2>', anyNear=false, anyMulti=false, anyRange=false;
+  BODIES.forEach(([k,ja,fn])=>{
+    if(hasTime){const L=fn(j0);
+      if(L===null){h+=row(ja,'')+'<p class="none">この期間は出せません</p></div>';return;}
+      let mk='';if(nearD(L)){mk='<span class="mk">＊</span>';anyNear=true;}
+      h+=row(ja,'<span class="dg">'+dname(idx(L))+mk+'</span><span class="raw">（'+raw(L)+'）</span>')+
+         '<p class="sy">'+esc(SABIAN[idx(L)])+'</p></div>';
+    }else{const a=fn(jA),b=fn(jB);
+      if(a===null||b===null){h+=row(ja,'')+'<p class="none">この期間は出せません</p></div>';return;}
+      const list=between(a,b);
+      if(list.length===1){let mk='';if(nearD(a)||nearD(b)){mk='<span class="mk">＊</span>';anyNear=true;}
+        h+=row(ja,'<span class="dg">'+dname(list[0])+mk+'</span>')+'<p class="sy">'+esc(SABIAN[list[0]])+'</p></div>';}
+      else if(list.length<=3){anyMulti=true;
+        h+=row(ja,'<span class="dg">'+list.map(dname).join(' または ')+'<span class="mk">※</span></span>')+
+           '<p class="sy">'+list.map(i=>dname(i)+'｜'+esc(SABIAN[i])).join('<span class="or">または</span>')+'</p></div>';}
+      else{anyRange=true;
+        h+=row(ja,'<span class="dg">'+dname(list[0])+'〜'+dname(list[list.length-1])+'のあいだ</span>')+
+           '<p class="none">お生まれの日のうちに'+list.length+'の度数を通っています。生まれた時間がわかると、ひとつに決まります</p></div>';}
+    }
+  });
+  if(hasTime){const p=PLACES[+sel.value],am=ascmc(j0,p[1],p[2]);
+    [['ASC','アセンダント（ASC）'],['MC','MC']].forEach(([k,ja],i)=>{const L=am[k];
+      let mk='';if(nearD(L)){mk='<span class="mk">＊</span>';anyNear=true;}
+      h+=row(ja,'<span class="dg">'+dname(idx(L))+mk+'</span><span class="raw">（'+raw(L)+'）</span>',i===0)+
+         '<p class="sy">'+esc(SABIAN[idx(L)])+'</p></div>';});
+  }else{
+    h+=row('アセンダント（ASC）','',true)+'<p class="none">生まれた時間と場所を入れると出ます</p></div>'+
+       row('MC','')+'<p class="none">生まれた時間と場所を入れると出ます</p></div>';
+  }
+  h+='<p class="note" style="margin-top:14px">度数の数え方＝サビアンシンボルでは、0°00\'〜0°59\'を「1度」と数えます。たとえば（7°24\'）と出ているときは「8度」です。</p>';
+  if(anyMulti)h+='<p class="note">※ お生まれの日のうちに度数が変わっているので、2つ（3つ）出ています。上の「＋ 生まれた時間と場所がわかる方へ」に時間を入れると、どれか確かめられます。</p>';
+  if(anyNear)h+='<p class="note">＊ 度数の境目のすぐ近くです。生まれた時間や計算のしかたによって、となりの度数になることがあります。</p>';
+  if(hasTime)h+='<p class="note">アセンダント・MCは、生まれた時間が4分ちがうと約1度動きます。生まれた場所も県庁所在地で計算しているので、目安としてご覧ください。</p>';
+  if(hasTime&&isDST(y,m,d,hh,mi))h+='<p class="note">お生まれの日時は夏時間（1948〜1951年）の期間なので、1時間戻して計算しています。</p>';
+  h+='<p class="note"><strong>アセンダント（ASC）</strong>＝生まれた瞬間、東の地平線にあった度数。<strong>MC</strong>＝生まれた瞬間、空のいちばん高いところにあった度数。</p>';
+  const out=document.getElementById('out');out.innerHTML=h;out.style.display='block';
+  try{if(window.__count)window.__count('calc');}catch(e){}
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('go').addEventListener('click',run);
+document.addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+</script>
+<!-- 利用カウンター｜⚠️入力値は送らない。送るのは「開いた」「計算した」だけ。⚠️公開前にキー名を決める（ツール名が決まってから） -->
+<script>
+(function(){
+  try{
+    if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)||location.protocol==='file:'){window.__count=function(){};return;}
+    var BASE='https://abacus.jasoncameron.dev/hit/hiromi-sabian-2026/';
+    window.__count=function(key){
+      try{ fetch(BASE+key,{cache:'no-store',keepalive:true})['catch'](function(){}); }catch(e){}
+    };
+    window.__count('open');
+    if(/[?&]from=line/.test(location.search)) window.__count('open-line');
+    if(/[?&]from=note/.test(location.search)) window.__count('open-note');
+    if(/[?&]from=ameblo/.test(location.search)) window.__count('open-ameblo');
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
